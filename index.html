@@ -10,7 +10,7 @@
   <meta property="og:description" content="Identidad visual, ilustración, composición y diseño editorial desde Barranquilla, Colombia.">
   <meta property="og:image" content="assets/victoria-retrato.jpg">
   <meta property="og:type" content="website">
-  <link rel="preload" as="image" href="assets/victoria-retrato.jpg">
+  <link rel="preload" as="image" href="assets/victoria-recorte.webp" type="image/webp">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E7AFC0'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='30' fill='%237C2D45'%3EVA%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,16 +63,10 @@
             </div>
           </div>
 
-          <figure class="badge" data-anim="path" data-path="drop">
-            <span class="badge__ribbon" aria-hidden="true"></span>
-            <div class="badge__card fx-swing">
-              <span class="badge__clip" aria-hidden="true"></span>
-              <img src="assets/victoria-retrato.jpg" alt="Victoria Arcaya sonriendo" width="800" height="1000" fetchpriority="high" decoding="async">
-              <figcaption>
-                <strong>Victoria Arcaya</strong>
-                <span>Diseño gráfico · Barranquilla</span>
-              </figcaption>
-            </div>
+          <figure class="cutout" data-anim="path" data-path="drop">
+            <span class="cutout__blob" aria-hidden="true"></span>
+            <img src="assets/victoria-recorte.webp" alt="Victoria Arcaya sonriendo" width="772" height="974" fetchpriority="high" decoding="async">
+            <figcaption class="cutout__tag fx-swing">Diseño gráfico · Barranquilla</figcaption>
           </figure>
 
           <svg class="star star--a fx-rotate" data-anim="path" data-path="arcR" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
@@ -98,11 +92,9 @@
             <p class="cred__goal" data-anim="rise">Mi meta: convertirme en una diseñadora reconocida por su creatividad, su compromiso y la calidad de cada entrega.</p>
           </div>
 
-          <aside class="idcard" data-anim="path" data-path="swoop" aria-label="Datos personales">
-            <figure class="idcard__photo">
-              <img src="assets/victoria-retrato.jpg" alt="Retrato de Victoria Arcaya" width="800" height="1000" loading="lazy" decoding="async">
-            </figure>
-            <dl class="idcard__data">
+          <aside class="cred__side" aria-label="Datos personales">
+            <img class="cred__photo" data-anim="path" data-path="arcR" src="assets/victoria-recorte.webp" alt="Victoria Arcaya" width="772" height="974" loading="lazy" decoding="async">
+            <dl class="idcard" data-anim="path" data-path="swoop">
               <div><dt>Edad</dt><dd>19 años</dd></div>
               <div><dt>Ciudad</dt><dd>Barranquilla, Colombia</dd></div>
               <div><dt>Formación</dt><dd>Tecnólogo en Diseño Gráfico / SENA</dd></div>
