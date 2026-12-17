@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es" data-chakra-theme="uzumaki">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Victoria Arcaya · Portafolio de Diseño Gráfico</title>
+  <meta name="claude:search" content="Portafolio de diseño gráfico de Victoria Arcaya con dirección de arte inspirada en el anime: cinco carpetas de archivo con portada, perfil, herramientas, proyectos y contacto. Incluye una cortina para comparar boceto y arte digital, una galería filtrable con casos de estudio y un formulario de contacto, sobre un cielo azul animado con hojas y brasas.">
+  <meta name="description" content="Portafolio de Victoria Arcaya, diseñadora gráfica en formación (Tecnólogo en Diseño Gráfico, SENA) en Barranquilla, Colombia.">
+  <meta name="theme-color" content="#0B1F44">
+  <meta property="og:title" content="Victoria Arcaya · Diseño Gráfico">
+  <meta property="og:description" content="Ilustración, composición y diseño editorial desde Barranquilla, Colombia.">
+  <meta property="og:image" content="assets/victoria-retrato.jpg">
+  <meta property="og:type" content="website">
+  <link rel="preload" as="image" href="assets/victoria-retrato.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D1D1B'/%3E%3Ctext x='8' y='44' font-family='Georgia' font-style='italic' font-weight='700' font-size='30' fill='%23F4A8CA'%3EVA%3C/text%3E%3Cpath d='M52 10l2.4 7.4H62l-6.2 4.5 2.4 7.4-6.2-4.6-6.2 4.6 2.4-7.4-6.2-4.5h7.6z' fill='%23F4A8CA'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shojumaru&family=Cormorant+Garamond:ital,wght@1,600;1,700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <noscript><style>
+    body { overflow: auto; }
+    .cabinet { display: block; height: auto; }
+    .folder { display: block; margin-bottom: 16px; }
+    .folder__body[hidden] { display: block !important; }
+    .folder__inner { width: auto; height: auto; visibility: visible !important; }
+    .folder__tab { display: none; }
+  </style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#cabinet">Saltar al contenido</a>
+
+  <!-- ===== Fondo animado multicapa ===== -->
+  <div class="sky" aria-hidden="true">
+    <div class="sky__halftone"></div>
+    <div class="sky__sunburst"></div>
+    <svg class="sky__seal" viewBox="0 0 400 400">
+      <g fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="200" cy="200" r="190"/>
+        <circle cx="200" cy="200" r="150"/>
+        <circle cx="200" cy="200" r="60"/>
+        <path d="M200 140c40 0 50 50 20 60s-50-20-20-30 25 10 10 15"/>
+        <g id="trigram">
+          <path d="M185 18h30M185 28h12M203 28h12M185 38h30" stroke-width="4"/>
+        </g>
+        <use href="#trigram" transform="rotate(45 200 200)"/>
+        <use href="#trigram" transform="rotate(90 200 200)"/>
+        <use href="#trigram" transform="rotate(135 200 200)"/>
+        <use href="#trigram" transform="rotate(180 200 200)"/>
+        <use href="#trigram" transform="rotate(225 200 200)"/>
+        <use href="#trigram" transform="rotate(270 200 200)"/>
+        <use href="#trigram" transform="rotate(315 200 200)"/>
+        <path d="M200 50v40M200 310v40M50 200h40M310 200h40" stroke-dasharray="4 6"/>
+      </g>
+    </svg>
+    <div class="sky__clouds">
+      <span class="cloud cloud--a"></span>
+      <span class="cloud cloud--b"></span>
+      <span class="cloud cloud--c"></span>
+    </div>
+    <canvas class="sky__canvas" id="chakraCanvas"></canvas>
+    <p class="sky__kanji">うずまき・忍道</p>
+  </div>
+
+  <!-- ===== Barra superior ===== -->
+  <header class="topbar">
+    <a class="monogram" href="#folder-0" data-go="0" aria-label="Victoria Arcaya, volver a la portada">
+      <span class="monogram__va">VA</span><svg class="monogram__star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3 7.1 7.6.6-5.8 5 1.8 7.4L12 17.6l-6.6 4 1.8-7.4-5.8-5 7.6-.6z"/></svg>
+    </a>
+    <p class="topbar__hint" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> o <kbd>1</kbd>–<kbd>5</kbd> para cambiar de carpeta</p>
+    <div class="themes" role="group" aria-label="Tema de color">
+      <button class="themes__btn" type="button" data-theme="uzumaki" aria-pressed="true"><span class="themes__dot"></span>Uzumaki</button>
+      <button class="themes__btn" type="button" data-theme="rasengan" aria-pressed="false"><span class="themes__dot"></span>Rasengan</button>
+      <button class="themes__btn" type="button" data-theme="jonin" aria-pressed="false"><span class="themes__dot"></span>Jōnin</button>
+    </div>
+  </header>
+
+  <!-- ===== Archivador de 5 carpetas ===== -->
+  <main class="cabinet" id="cabinet">
+
+    <!-- 00 · NINDŌ -->
+    <section class="folder is-open" id="folder-0" data-index="0" style="--folder-color: var(--naruto-orange)">
+      <button class="folder__tab" type="button" aria-expanded="true" aria-controls="body-0">
+        <span class="folder__num">00</span><span class="folder__name">Nindō</span>
+      </button>
+      <div class="folder__body" id="body-0" role="region" aria-label="Portada">
+        <div class="folder__inner cover">
+          <div class="cover__text">
+            <p class="hello"><span>Hola, soy Victoria.</span> Expediente VA-2026 · Barranquilla, Colombia</p>
+            <h1 class="cover__name"><span class="ln"><span>Victoria</span></span> <span class="ln"><span>Arcaya</span></span></h1>
+            <p class="cover__role">Diseñadora gráfica en formación</p>
+            <div class="jacket-stripe" aria-hidden="true"><span></span><span></span><span></span></div>
+            <p class="cover__lead">Tengo 19 años y curso el Tecnólogo en Diseño Gráfico en el SENA. Ilustro, compongo y diseño piezas que pasan del lápiz a la pantalla sin perder la mano que las dibujó.</p>
+            <dl class="cover__facts">
+              <div><dt>Formación</dt><dd>Tecnólogo en Diseño Gráfico / SENA</dd></div>
+              <div><dt>Base</dt><dd>Barranquilla, Colombia</dd></div>
+              <div><dt>Disponible para</dt><dd>Prácticas, freelance y colaboraciones</dd></div>
+            </dl>
+            <div class="cover__actions">
+              <button class="btn btn--primary" type="button" data-go="3">Ver proyectos</button>
+              <button class="btn btn--ghost" type="button" data-go="4">Escribirme</button>
+            </div>
+          </div>
+
+          <figure class="portrait">
+            <div class="portrait__burst" aria-hidden="true"></div>
+            <div class="portrait__block" aria-hidden="true"></div>
+            <div class="portrait__frame">
+              <img src="assets/victoria-retrato.jpg" alt="Victoria Arcaya sonriendo frente a una pared azul" width="800" height="1000" fetchpriority="high" decoding="async">
+            </div>
+            <svg class="portrait__shuriken" viewBox="0 0 100 100" aria-hidden="true"><use href="#shuriken"/></svg>
+            <svg class="portrait__shuriken portrait__shuriken--sm" viewBox="0 0 100 100" aria-hidden="true"><use href="#shuriken"/></svg>
+            <span class="portrait__jp" aria-hidden="true">ビクトリア・アルカヤ</span>
+            <svg class="portrait__stamp" viewBox="0 0 100 100" aria-hidden="true"><use href="#narutomaki"/></svg>
+            <figcaption class="portrait__badge">
+              <span class="portrait__mono">VA<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3 7.1 7.6.6-5.8 5 1.8 7.4L12 17.6l-6.6 4 1.8-7.4-5.8-5 7.6-.6z"/></svg></span>
+              <span class="portrait__info">Diseño gráfico<br>Barranquilla · CO</span>
+            </figcaption>
+          </figure>
+
+          <section class="process" aria-labelledby="processTitle">
+            <div class="process__text">
+              <p class="file-code">Del lápiz a la pantalla</p>
+              <h2 class="process__title" id="processTitle">Así nace cada pieza</h2>
+              <p>Todo empieza con un boceto a lápiz. Después lo llevo a vector, le doy color y luz. Arrastra la cortina para comparar el boceto con el arte final.</p>
+            </div>
+              <figure class="compare" id="compare">
+                <svg class="compare__emblem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 50m0-6a6 6 0 1 1-6 6c0-12 10-20 20-20a26 26 0 0 1 0 52C32 82 18 68 18 50A32 32 0 0 1 50 18c20 0 34 14 36 30" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>
+                <div class="compare__stage" id="compareStage">
+                  <div class="compare__layer compare__layer--digital">
+                    <svg viewBox="0 0 600 600" role="img" aria-label="Ilustración en versión digital: espiral de chakra, hojas y estrella sobre el cielo"><use href="#art"/></svg>
+                  </div>
+                  <div class="compare__layer compare__layer--sketch" id="compareSketch">
+                    <svg viewBox="0 0 600 600" role="img" aria-label="La misma ilustración como boceto a lápiz"><use href="#art"/></svg>
+                  </div>
+                  <div class="compare__handle" id="compareHandle" aria-hidden="true"><span></span></div>
+                  <label class="sr-only" for="compareRange">Proporción entre boceto y arte digital</label>
+                  <input class="compare__range" id="compareRange" type="range" min="0" max="100" value="50">
+                  <span class="compare__tag compare__tag--left">Boceto a lápiz</span>
+                  <span class="compare__tag compare__tag--right">Arte digital</span>
+                </div>
+                <figcaption class="compare__controls">
+                  <button type="button" class="chip" data-compare="100">100% Boceto</button>
+                  <button type="button" class="chip is-active" data-compare="50">50 / 50</button>
+                  <button type="button" class="chip" data-compare="0">100% Digital</button>
+                </figcaption>
+              </figure>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 · PERFIL -->
+    <section class="folder" id="folder-1" data-index="1" style="--folder-color: var(--shinobi-blue)">
+      <button class="folder__tab" type="button" aria-expanded="false" aria-controls="body-1">
+        <span class="folder__num">01</span><span class="folder__name">Perfil</span>
+      </button>
+      <div class="folder__body" id="body-1" role="region" aria-label="Perfil" hidden>
+        <div class="folder__inner profile">
+          <div class="profile__bio">
+            <p class="file-code">Expediente 01 · Quién soy</p>
+            <h2 class="section-title">Dibujo primero,<br>diseño después.</h2>
+            <p>Soy una persona creativa, responsable y apasionada por el arte y el aprendizaje. Tengo 19 años, vivo en Barranquilla, Colombia y curso el Tecnólogo en Diseño Gráfico en el SENA porque me gusta expresar mis ideas y transformar mi inspiración en propuestas visuales que comuniquen con autenticidad.</p>
+            <p>Me caracterizo por mi creatividad, iniciativa y capacidad para aprender y desarrollar diferentes habilidades. Como diseñadora gráfica, cuento con conocimientos en el manejo de diversos programas de diseño, creación de ilustraciones, composiciones y piezas gráficas. Me gusta experimentar, dibujar y plasmar mis ideas tanto de manera manual como digital.</p>
+            <blockquote class="profile__goal">
+              <p>Mi objetivo es seguir fortaleciendo mis conocimientos, crecer profesionalmente y convertirme en una diseñadora gráfica destacada por mi creatividad, compromiso y calidad en cada proyecto.</p>
+            </blockquote>
+          </div>
+
+          <aside class="idcard" aria-label="Credencial">
+            <div class="idcard__top">
+              <span class="idcard__mono">VA<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l3 7.1 7.6.6-5.8 5 1.8 7.4L12 17.6l-6.6 4 1.8-7.4-5.8-5 7.6-.6z"/></svg></span>
+              <span class="idcard__plate" aria-hidden="true"></span>
+            </div>
+            <figure class="idcard__photo">
+              <img src="assets/victoria-retrato.jpg" alt="Victoria Arcaya sonriendo frente a una pared azul" width="800" height="1000" loading="lazy" decoding="async">
+              <svg class="idcard__stamp" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff"/><path d="M50 50m0-5a5 5 0 1 1-5 5c0-11 9-18 18-18a24 24 0 0 1 0 48C30 80 18 67 18 50A31 31 0 0 1 50 19c19 0 32 13 33 30" fill="none" stroke="#F4A8CA" stroke-width="7" stroke-linecap="round"/></svg>
+            </figure>
+            <p class="idcard__name">Victoria Arcaya</p>
+            <dl class="idcard__data">
+              <div><dt>Edad</dt><dd>19 años</dd></div>
+              <div><dt>Aldea</dt><dd>Barranquilla, Colombia</dd></div>
+              <div><dt>Academia</dt><dd>Tecnólogo en Diseño Gráfico / SENA</dd></div>
+              <div><dt>Rango</dt><dd>Genin en formación</dd></div>
+            </dl>
+            <p class="idcard__code">ID · VA★-BAQ-2026</p>
+          </aside>
+
+          <div class="natures">
+            <h3 class="natures__title">Cinco naturalezas, cinco fortalezas</h3>
+            <ul class="natures__list">
+              <li class="nature" style="--n: var(--uzumaki-red)"><span class="nature__kanji" aria-hidden="true">火</span><h4>Katon</h4><p>Creatividad. La chispa que convierte una idea suelta en una pieza con carácter.</p></li>
+              <li class="nature" style="--n: var(--rasengan-cyan)"><span class="nature__kanji" aria-hidden="true">風</span><h4>Fūton</h4><p>Adaptabilidad. Paso de un programa a otro y de un estilo a otro sin perder el rumbo.</p></li>
+              <li class="nature" style="--n: var(--shinobi-blue)"><span class="nature__kanji" aria-hidden="true">水</span><h4>Suiton</h4><p>Aprendizaje constante. Absorbo técnicas nuevas y las hago fluir en mi trabajo.</p></li>
+              <li class="nature" style="--n: var(--kurama-gold)"><span class="nature__kanji" aria-hidden="true">雷</span><h4>Raiton</h4><p>Iniciativa. Propongo antes de que me lo pidan y experimento con energía.</p></li>
+              <li class="nature" style="--n: var(--naruto-orange)"><span class="nature__kanji" aria-hidden="true">土</span><h4>Doton</h4><p>Responsabilidad. Entrego a tiempo y cuido la calidad de cada detalle.</p></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · ARSENAL -->
+    <section class="folder" id="folder-2" data-index="2" style="--folder-color: var(--kurama-gold)">
+      <button class="folder__tab" type="button" aria-expanded="false" aria-controls="body-2">
+        <span class="folder__num">02</span><span class="folder__name">Arsenal</span>
+      </button>
+      <div class="folder__body" id="body-2" role="region" aria-label="Herramientas" hidden>
+        <div class="folder__inner arsenal">
+          <div class="arsenal__head">
+            <p class="file-code">Expediente 02 · Herramientas y técnicas</p>
+            <h2 class="section-title">Mi arsenal</h2>
+            <p class="arsenal__intro">Elige una herramienta para ver cómo la uso, o prueba un combo para ver qué herramientas trabajan juntas en cada tipo de proyecto.</p>
+          </div>
+
+          <div class="tools" role="group" aria-label="Herramientas">
+            <button class="tool" type="button" data-tool="ai"><span class="tool__badge">Ai</span><span class="tool__name">Adobe Illustrator</span><span class="tool__jutsu">Fūton · Ilustración vectorial</span></button>
+            <button class="tool" type="button" data-tool="ps"><span class="tool__badge">Ps</span><span class="tool__name">Adobe Photoshop</span><span class="tool__jutsu">Genjutsu · Composición y fotomontaje</span></button>
+            <button class="tool" type="button" data-tool="id"><span class="tool__badge">Id</span><span class="tool__name">Adobe InDesign</span><span class="tool__jutsu">Fūinjutsu · Diseño editorial</span></button>
+            <button class="tool" type="button" data-tool="an"><span class="tool__badge">An</span><span class="tool__name">Adobe Animate CC</span><span class="tool__jutsu">Kage Bunshin · Animación 2D y HTML5 Canvas</span></button>
+            <button class="tool" type="button" data-tool="cv"><span class="tool__badge">Cv</span><span class="tool__name">Canva</span><span class="tool__jutsu">Hiraishin · Sistemas ágiles y redes sociales</span></button>
+            <button class="tool" type="button" data-tool="dm"><span class="tool__badge">✎</span><span class="tool__name">Dibujo manual</span><span class="tool__jutsu">Senjutsu · Bocetación y tinta</span></button>
+          </div>
+
+          <div class="combos">
+            <p class="combos__label" id="combosLabel">Combos de trabajo</p>
+            <div class="combos__row" role="group" aria-labelledby="combosLabel">
+              <button class="chip" type="button" data-combo="identidad">Identidad visual</button>
+              <button class="chip" type="button" data-combo="editorial">Revista / Editorial</button>
+              <button class="chip" type="button" data-combo="animada">Ilustración animada</button>
+            </div>
+          </div>
+
+          <section class="inspector" aria-live="polite">
+            <p class="inspector__kicker" id="inspKicker">Inspector técnico</p>
+            <h3 class="inspector__title" id="inspTitle">Adobe Illustrator</h3>
+            <p class="inspector__jutsu" id="inspJutsu">Fūton · Ilustración vectorial</p>
+            <p class="inspector__desc" id="inspDesc"></p>
+            <ul class="inspector__uses" id="inspUses"></ul>
+            <div class="meter">
+              <div class="meter__head"><span>Chakra (dominio)</span><span class="meter__value" id="inspValue">0%</span></div>
+              <div class="meter__track"><div class="meter__fill" id="inspFill"></div></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · MISIONES -->
+    <section class="folder" id="folder-3" data-index="3" style="--folder-color: var(--rasengan-cyan)">
+      <button class="folder__tab" type="button" aria-expanded="false" aria-controls="body-3">
+        <span class="folder__num">03</span><span class="folder__name">Misiones</span>
+      </button>
+      <div class="folder__body" id="body-3" role="region" aria-label="Proyectos" hidden>
+        <div class="folder__inner missions">
+          <div class="missions__head">
+            <div>
+              <p class="file-code">Expediente 03 · Portafolio</p>
+              <h2 class="section-title">Misiones cumplidas</h2>
+            </div>
+            <div class="filters" role="group" aria-label="Filtrar proyectos por herramienta">
+              <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">Todas</button>
+              <button class="chip" type="button" data-filter="illustrator" aria-pressed="false">Illustrator</button>
+              <button class="chip" type="button" data-filter="photoshop" aria-pressed="false">Photoshop</button>
+              <button class="chip" type="button" data-filter="animate" aria-pressed="false">Animate</button>
+            </div>
+          </div>
+          <ul class="gallery" id="gallery"></ul>
+          <p class="gallery__empty" id="galleryEmpty" hidden>No hay proyectos con ese filtro todavía. Prueba con «Todas».</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · CONTACTO -->
+    <section class="folder" id="folder-4" data-index="4" style="--folder-color: #C1272D">
+      <button class="folder__tab" type="button" aria-expanded="false" aria-controls="body-4">
+        <span class="folder__num">04</span><span class="folder__name">Contacto</span>
+      </button>
+      <div class="folder__body" id="body-4" role="region" aria-label="Contacto" hidden>
+        <div class="folder__inner contact">
+          <div class="contact__info">
+            <p class="file-code">Expediente 04 · Contacto</p>
+            <h2 class="section-title">Hablemos de tu próximo proyecto.</h2>
+            <p class="contact__vision">Busco prácticas, proyectos freelance y equipos donde pueda seguir aprendiendo. Si necesitas una identidad, una ilustración, una pieza editorial o contenido para redes, cuéntame la idea y te respondo con una propuesta.</p>
+
+            <div class="mailbox">
+              <a class="mailbox__address" href="mailto:victoriaarcaya25@gmail.com">victoriaarcaya25@gmail.com</a>
+              <button class="btn btn--small" type="button" id="copyEmail">Copiar correo</button>
+            </div>
+
+            <ul class="socials">
+              <li><a class="social" href="https://www.instagram.com/vick.arcayaaa/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>
+                <span><strong>Instagram</strong><small>@vick.arcayaaa</small></span></a></li>
+              <li><a class="social" href="https://www.facebook.com/search/top?q=Victoria%20Arcaya" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v6h4v-6H17l.5-4h-4V8.8c0-.5.3-.8.5-.8z" fill="currentColor"/></svg>
+                <span><strong>Facebook</strong><small>Victoria Arcaya</small></span></a></li>
+              <li><a class="social" href="https://wa.me/573018907902" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.5c.3 2.9 3.1 5.8 6 6.3l1-1.4-2-1-1 .8c-1-.5-1.8-1.3-2.3-2.3l.8-1-1-2z" fill="currentColor"/></svg>
+                <span><strong>WhatsApp</strong><small>+57 301 890 7902</small></span></a></li>
+            </ul>
+
+            <button class="btn btn--ghost" type="button" id="printBtn">Imprimir portafolio</button>
+          </div>
+
+          <form class="scroll-contract" id="contractForm" novalidate>
+            <div class="scroll-contract__rod" aria-hidden="true"></div>
+            <h3 class="scroll-contract__title">Contrato de invocación</h3>
+            <p class="scroll-contract__sub">Kuchiyose no Jutsu · Al firmar se abre tu correo con el mensaje listo para enviar.</p>
+            <label class="field"><span>Tu nombre</span><input name="nombre" type="text" autocomplete="name" required></label>
+            <label class="field"><span>Tu correo</span><input name="correo" type="email" autocomplete="email" required></label>
+            <label class="field"><span>Tipo de misión</span>
+              <select name="tipo">
+                <option>Identidad visual</option>
+                <option>Ilustración</option>
+                <option>Pieza editorial</option>
+                <option>Contenido para redes</option>
+                <option>Animación</option>
+                <option>Prácticas / empleo</option>
+              </select>
+            </label>
+            <label class="field"><span>Detalles de la misión</span><textarea name="mensaje" rows="4" required></textarea></label>
+            <p class="form-error" id="formError" role="alert" hidden></p>
+            <button class="btn btn--primary btn--seal" type="submit">Firmar y enviar</button>
+            <div class="scroll-contract__rod scroll-contract__rod--bottom" aria-hidden="true"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Modal de caso de estudio ===== -->
+  <dialog class="case" id="caseModal" aria-labelledby="caseTitle">
+    <div class="case__frame">
+      <button class="case__close" type="button" id="caseClose" aria-label="Cerrar caso de estudio">×</button>
+      <div class="case__media" id="caseMedia"></div>
+      <div class="case__content">
+        <p class="case__rank" id="caseRank"></p>
+        <h2 class="case__title" id="caseTitle"></h2>
+        <div class="case__tabs" role="tablist" aria-label="Secciones del caso">
+          <button role="tab" type="button" id="tab-concepto" aria-controls="panel-concepto" aria-selected="true">01 · Concepto</button>
+          <button role="tab" type="button" id="tab-proceso" aria-controls="panel-proceso" aria-selected="false" tabindex="-1">02 · Proceso</button>
+          <button role="tab" type="button" id="tab-entregables" aria-controls="panel-entregables" aria-selected="false" tabindex="-1">03 · Entregables</button>
+        </div>
+        <div class="case__panel" role="tabpanel" id="panel-concepto" aria-labelledby="tab-concepto"></div>
+        <div class="case__panel" role="tabpanel" id="panel-proceso" aria-labelledby="tab-proceso" hidden></div>
+        <div class="case__panel" role="tabpanel" id="panel-entregables" aria-labelledby="tab-entregables" hidden></div>
+        <div class="palette">
+          <p class="palette__label">Paleta · clic para copiar</p>
+          <div class="palette__row" id="casePalette"></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ===== Ilustración compartida para la cortina comparadora ===== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="gSphere" cx="40%" cy="38%" r="65%">
+        <stop offset="0" stop-color="#E9FBFF"/><stop offset=".45" stop-color="#00B4D8"/><stop offset="1" stop-color="#15438C"/>
+      </radialGradient>
+      <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FF6B00"/><stop offset=".55" stop-color="#FFD60A"/><stop offset="1" stop-color="#FFF2B3"/>
+      </linearGradient>
+      <symbol id="shuriken" viewBox="0 0 100 100">
+        <path fill-rule="evenodd" fill="currentColor" d="M50 2 L61 39 L98 50 L61 61 L50 98 L39 61 L2 50 L39 39Z M50 42a8 8 0 1 0 0.01 0z"/>
+      </symbol>
+      <symbol id="narutomaki" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="47" fill="#fff" stroke="#1D1D1B" stroke-width="3"/>
+        <path d="M50 50m0-5a5 5 0 1 1-5 5c0-11 9-18 18-18a24 24 0 0 1 0 48C30 80 18 67 18 50A31 31 0 0 1 50 19c19 0 32 13 33 30" fill="none" stroke="#F4A8CA" stroke-width="8" stroke-linecap="round"/>
+        <g fill="#1D1D1B"><path d="M50 0l3 7h-6zM50 100l3-7h-6zM0 50l7 3v-6zM100 50l-7 3v-6z"/></g>
+      </symbol>
+      <symbol id="art" viewBox="0 0 600 600">
+        <rect class="a-bg" width="600" height="600" style="fill:var(--a-bg)"/>
+        <g class="a-lines" style="stroke:var(--a-paper-line)" stroke-width="1">
+          <path d="M0 80H600M0 140H600M0 200H600M0 260H600M0 320H600M0 380H600M0 440H600M0 500H600M0 560H600"/>
+        </g>
+        <circle cx="300" cy="270" r="210" style="fill:var(--a-sun);stroke:var(--a-stroke);stroke-width:var(--a-sw)"/>
+        <g style="stroke:var(--a-stroke);stroke-width:var(--a-sw);stroke-linecap:round">
+          <path d="M40 520 L170 330 L240 420 L320 280 L460 470 L560 360 L600 420 V600 H0 V520Z" style="fill:var(--a-mount)"/>
+          <path d="M0 560 Q150 500 300 560 T600 550 V600 H0Z" style="fill:var(--a-ground)"/>
+        </g>
+        <circle cx="300" cy="250" r="110" style="fill:var(--a-sphere);stroke:var(--a-stroke);stroke-width:var(--a-sw)"/>
+        <g fill="none" style="stroke:var(--a-swirl);stroke-width:calc(var(--a-sw) * 1.6)" stroke-linecap="round">
+          <path d="M300 250m0-10a10 10 0 1 1-10 10c0-24 20-38 40-38a50 50 0 0 1 0 100c-38 0-64-28-64-64 0-44 36-74 76-74"/>
+          <path d="M210 190c30-40 110-50 150-6M220 320c40 34 120 30 150-20" opacity=".7"/>
+        </g>
+        <g style="fill:var(--a-leaf);stroke:var(--a-stroke);stroke-width:var(--a-sw)">
+          <path d="M110 150c40-40 100-30 110 10-40 30-90 30-110-10z"/>
+          <path d="M440 120c50-10 90 30 70 70-40 0-80-30-70-70z"/>
+          <path d="M470 330c30-30 80-20 85 15-30 20-70 20-85-15z"/>
+        </g>
+        <path d="M480 470l14 33 36 3-27 23 8 35-31-19-31 19 8-35-27-23 36-3z" style="fill:var(--a-star);stroke:var(--a-stroke);stroke-width:var(--a-sw)"/>
+        <text x="36" y="56" style="fill:var(--a-text);font:italic 700 40px 'Cormorant Garamond', Georgia, serif">Victoria Arcaya</text>
+      </symbol>
+    </defs>
+  </svg>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
